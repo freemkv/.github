@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://modernci.dev/schema/ci.json
+# Imported from .github/workflows/comment-selftest.yml, .github/workflows/guard-comment.yml, .github/workflows/guard-doclinks.yml, .github/workflows/guard-identity.yml, .github/workflows/guard-leak.yml, .github/workflows/leak-selftest.yml, .github/workflows/update-readme.yml by import-github-actions 0.0.0.
+checks:
+  # from .github/workflows/comment-selftest.yml:6 (job selftest)
+  selftest:
+    run: "python3 ci/comment-guard.py --selftest"
+  # from .github/workflows/leak-selftest.yml:6 (job selftest)
+  selftest-2:
+    run: "bash ci/leak-guard-selftest.sh"
