@@ -33,7 +33,8 @@ on:
 
 jobs:
   doc-links:
-    runs-on: ubuntu-latest
+    # On our own machine if the caller lists this job in CI_LINUX_ARM; a fork always runs on GitHub.
+    runs-on: ${{ fromJSON((!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) && contains(format(',{0},', vars.CI_LINUX_ARM), ',doc-links,') && '["self-hosted","linux-arm","dispatch:ram=8G","dispatch:cpu=4"]' || '"ubuntu-latest"') }}
     steps:
       - uses: actions/checkout@v5
         with:
