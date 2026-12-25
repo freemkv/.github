@@ -16,6 +16,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+          filter: blob:none # commit messages and the current files are all it reads
       - uses: actions/checkout@v5
         with:
           repository: freemkv/.github
